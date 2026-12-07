@@ -37,6 +37,7 @@ if TYPE_CHECKING:
     from weakref import WeakMethod
 
     from celery.contrib.abortable import AbortableTask
+    from celery.exceptions import CeleryWarning, DuplicateTaskNameWarning
     from celery.utils.dispatch import Signal
     from kombu.exceptions import BatchPublishError, KombuError
 
@@ -893,3 +894,9 @@ def test_log_levels_accept_names_and_numbers(app: Celery) -> None:
     app.log.redirect_stdouts(logging.WARNING)
     LoggingProxy(get_task_logger(__name__), "INFO")
     LoggingProxy(get_task_logger(__name__), logging.INFO)
+
+
+def test_duplicate_task_name_warning(
+    warning: DuplicateTaskNameWarning,
+) -> CeleryWarning:
+    return warning

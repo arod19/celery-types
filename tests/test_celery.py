@@ -893,3 +893,8 @@ def test_log_levels_accept_names_and_numbers(app: Celery) -> None:
     app.log.redirect_stdouts(logging.WARNING)
     LoggingProxy(get_task_logger(__name__), "INFO")
     LoggingProxy(get_task_logger(__name__), logging.INFO)
+
+
+def test_task_request_time_limits(task: Task[Any, Any]) -> None:
+    assert_type(task.request.time_limit, float | None)
+    assert_type(task.request.soft_time_limit, float | None)
